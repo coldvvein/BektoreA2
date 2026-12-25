@@ -1,0 +1,8 @@
+7c7
+< contract WorkshopBooking is Ownable {
+---
+> contract WorkshopBookingImmutable is Ownable {
+9c9
+<     uint256 public unitPrice;
+---
+>     uint256 public immutable unitPrice;

@@ -1,0 +1,88 @@
+{
+  "contract": "WorkshopBooking",
+  "chainId": "31337",
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "constructorArgs": {
+    "C": 11,
+    "P": 2
+  },
+  "deployment": {
+    "txHash": "0xf450f0b5699955047da8f11732d2939f14a897d7cee24fa2600f34e96d0c0381",
+    "blockNumber": 1,
+    "gasUsed": "545981"
+  },
+  "stateBefore": {
+    "creditsA": "0",
+    "seatsA": "0",
+    "totalBooked": "0",
+    "availableSeats": "11"
+  },
+  "steps": [
+    {
+      "step": "owner grants 3 x P credits to A",
+      "txHash": "0xa875647ad72817c0de61391d38f4842e19442a5ea4ddae4546efe1a50768855d",
+      "blockNumber": 2,
+      "gasUsed": "47971",
+      "events": [
+        {
+          "name": "CreditsGranted",
+          "args": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "6"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "creditsA": "6",
+        "seatsA": "0",
+        "totalBooked": "0",
+        "availableSeats": "11"
+      }
+    },
+    {
+      "step": "A books 2 seats",
+      "txHash": "0x34e8c14dd19dd437f746a8bef941a447981a15a67b5192aed4ff1118beff34b6",
+      "blockNumber": 3,
+      "gasUsed": "77594",
+      "events": [
+        {
+          "name": "SeatsBooked",
+          "args": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "2",
+            "4"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "creditsA": "2",
+        "seatsA": "2",
+        "totalBooked": "2",
+        "availableSeats": "9"
+      }
+    },
+    {
+      "step": "A cancels 1 seat",
+      "txHash": "0x91d85f77f098626b2f824e51db1ccd33961c586e5014ca7002e614ae1fe7f9e1",
+      "blockNumber": 4,
+      "gasUsed": "41095",
+      "events": [
+        {
+          "name": "SeatsCancelled",
+          "args": [
+            "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "creditsA": "4",
+        "seatsA": "1",
+        "totalBooked": "1",
+        "availableSeats": "10"
+      }
+    }
+  ]
+}

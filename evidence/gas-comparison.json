@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "C": 11,
+    "P": 2,
+    "grantedCredits": 6,
+    "call": "book(1) by student A, first booking",
+    "solidity": "0.8.28",
+    "optimizer": "200 runs",
+    "evm": "cancun"
+  },
+  "deployment": {
+    "baseline": "545981",
+    "immutable": "542646",
+    "diff": "-3335",
+    "percent": "-0.61"
+  },
+  "firstBook": {
+    "baseline": "77594",
+    "immutable": "75494",
+    "diff": "-2100",
+    "percent": "-2.71"
+  }
+}

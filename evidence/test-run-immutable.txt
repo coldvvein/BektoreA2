@@ -1,0 +1,62 @@
+
+
+  WorkshopBookingImmutable: n = 37, C = 11, P = 2
+    T1 constructor
+      ✔ sets owner, capacity, price, zero bookings and full availability (237ms)
+      ✔ rejects zero capacity (106ms)
+      ✔ rejects zero price (41ms)
+    T2 grant succeeds
+      ✔ adds credits to student A and emits CreditsGranted (87ms)
+    T3 grant rejects
+      ✔ rejects a grant from a non-owner (53ms)
+      ✔ rejects a grant to the zero address
+      ✔ rejects a zero amount
+    T4 first booking
+      ✔ books two seats for A and updates all state (65ms)
+    T5 repeat booking
+      ✔ accumulates A's booking and leaves B untouched (39ms)
+    T6 zero booking
+      ✔ rejects book(0) and keeps state
+    T7 credit limit
+      ✔ rejects a booking when credits are too low and capacity is enough (45ms)
+    T8 capacity limit
+      ✔ rejects a booking above remaining capacity when credits are enough
+    T9 partial cancellation
+      ✔ refunds one seat out of three and updates all state
+    T10 cancel rejects
+      ✔ rejects cancel(0)
+      ✔ rejects cancelling more seats than were booked
+      ✔ rejects cancellation by an account with no booking
+
+
+  16 passing (939ms)
+
+··················································································································
+|  [32m[1mSolidity and Network Configuration[22m[39m                                                                            │
+·····························|·················|···············|·················|································
+|  [36mSolidity: 0.8.28[39m          ·  [36mOptim: true[39m    ·  [36mRuns: 200[39m    ·  [36mviaIR: false[39m   ·     [36mBlock: 60,000,000 gas[39m     │
+·····························|·················|···············|·················|································
+|  [32m[1mMethods[22m[39m                                                                                                       │
+·····························|·················|···············|·················|················|···············
+|  [32m[1mContracts / Methods[22m[39m       ·  [1mMin[22m            ·  [1mMax[22m          ·  [1mAvg[22m            ·  [1m# calls[22m       ·  [1musd (avg)[22m   │
+·····························|·················|···············|·················|················|···············
+|  [1mWorkshopBookingImmutable[22m  ·                                                                                   │
+·····························|·················|···············|·················|················|···············
+|      book                  ·         [36m36,494[39m  ·       [31m75,494[39m  ·         66,294  ·             9  ·           [32m[90m-[39m[32m[39m  │
+·····························|·················|···············|·················|················|···············
+|      cancel                ·              [90m-[39m  ·            [90m-[39m  ·         56,095  ·             2  ·           [32m[90m-[39m[32m[39m  │
+·····························|·················|···············|·················|················|···············
+|      grantCredits          ·              [90m-[39m  ·            [90m-[39m  ·         47,971  ·            11  ·           [32m[90m-[39m[32m[39m  │
+·····························|·················|···············|·················|················|···············
+|  [32m[1mDeployments[22m[39m                                 ·                                 ·  [1m% of limit[22m    ·              │
+·····························|·················|···············|·················|················|···············
+|  [1mWorkshopBookingImmutable[22m  ·              [90m-[39m  ·            [90m-[39m  ·        542,646  ·         0.9 %  ·           [32m[90m-[39m[32m[39m  │
+·····························|·················|···············|·················|················|···············
+|  [32m[1mKey[22m[39m                                                                                                           │
+··················································································································
+|  [35m[1m◯[22m[39m  Execution gas for this method does not include intrinsic gas overhead                                      │
+··················································································································
+|  [35m[1m△[22m[39m  Cost was non-zero but below the precision setting for the currency display (see options)                   │
+··················································································································
+|  [35mToolchain:[39m  hardhat                                                                                           │
+··················································································································
