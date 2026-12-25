@@ -1,0 +1,65 @@
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> BookingMath.sol
+> WorkshopBooking.sol
+
+Compilation:
+============
+
+Compiled 4 Solidity files successfully (evm target: cancun).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  WorkshopBooking: n = 37, C = 11, P = 2
+    T1 constructor
+      ✔ sets owner, capacity, price, zero bookings and full availability (345ms)
+      ✔ rejects zero capacity (140ms)
+      ✔ rejects zero price (77ms)
+    T2 grant succeeds
+      ✔ adds credits to student A and emits CreditsGranted
+    T3 grant rejects
+      ✔ rejects a grant from a non-owner (67ms)
+      ✔ rejects a grant to the zero address (40ms)
+      ✔ rejects a zero amount (42ms)
+    T4 first booking
+      ✔ books two seats for A and updates all state (106ms)
+    T5 repeat booking
+      ✔ accumulates A's booking and leaves B untouched (207ms)
+    T6 zero booking
+      ✔ rejects book(0) and keeps state (189ms)
+    T7 credit limit
+      ✔ rejects a booking when credits are too low and capacity is enough (95ms)
+    T8 capacity limit
+      ✔ rejects a booking above remaining capacity when credits are enough (97ms)
+    T9 partial cancellation
+      ✔ refunds one seat out of three and updates all state (111ms)
+    T10 cancel rejects
+      ✔ rejects cancel(0) (95ms)
+      ✔ rejects cancelling more seats than were booked (97ms)
+      ✔ rejects cancellation by an account with no booking (90ms)
+
+
+  16 passing (2s)
+
+----------------------|----------|----------|----------|----------|----------------|
+File                  |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+----------------------|----------|----------|----------|----------|----------------|
+ contracts/           |      100 |      100 |      100 |      100 |                |
+  BookingMath.sol     |      100 |      100 |      100 |      100 |                |
+  WorkshopBooking.sol |      100 |      100 |      100 |      100 |                |
+----------------------|----------|----------|----------|----------|----------------|
+All files             |      100 |      100 |      100 |      100 |                |
+----------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json
